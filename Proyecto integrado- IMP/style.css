@@ -1,0 +1,445 @@
+/* ============================================
+   PROYECTO INTEGRADO — HOJA DE ESTILOS GLOBAL
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ── Variables ── */
+:root {
+  --navy:    #0c2d3f;
+  --teal:    #14586d;
+  --gold:    #c8973a;
+  --gold-lt: #e8b96a;
+  --cream:   #f7f3ec;
+  --white:   #ffffff;
+  --ink:     #1a2e38;
+  --muted:   #6b8795;
+  --border:  rgba(200,151,58,0.3);
+  --radius:  12px;
+  --shadow:  0 8px 32px rgba(12,45,63,0.14);
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.7;
+}
+
+/* ── HEADER ── */
+.site-header {
+  background: var(--navy);
+  padding: 18px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+
+.site-header .logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.site-header nav a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-left: 30px;
+  transition: color 0.2s;
+}
+
+.site-header nav a:hover,
+.site-header nav a.active { color: var(--gold-lt); }
+
+/* ══════════════════════════════════════════════════════
+   HERO CON IMAGEN DE FONDO (index.html)
+
+   INSTRUCCIONES PARA AGREGAR TU IMAGEN:
+   1. Coloca tu imagen en la misma carpeta del proyecto
+   2. Abre index.html y busca el div id="hero-bg-layer"
+   3. Edita su atributo style así:
+      style="background-image: url('nombre-de-tu-imagen.jpg');"
+   4. Guarda y recarga el navegador ✔
+══════════════════════════════════════════════════════ */
+
+.hero-index {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  color: var(--white);
+}
+
+/* Capa de imagen — edita el style="" directamente en el HTML */
+#hero-bg-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: var(--navy); /* color de respaldo si no hay imagen */
+}
+
+/* Overlay oscuro para que el texto se lea bien sobre la imagen */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(12, 45, 63, 0.80) 0%,
+    rgba(20, 88, 109, 0.65) 55%,
+    rgba(12, 45, 63, 0.86) 100%
+  );
+  z-index: 1;
+}
+
+/* Destellos decorativos */
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 15% 50%, rgba(200,151,58,0.14) 0%, transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(20,88,109,0.30)  0%, transparent 40%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 60px 24px;
+  max-width: 780px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(200,151,58,0.2);
+  border: 1px solid var(--border);
+  color: var(--gold-lt);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 6px 20px;
+  border-radius: 50px;
+  margin-bottom: 26px;
+  animation: fadeUp 0.6s ease both;
+}
+
+.hero-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5.5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.18;
+  margin-bottom: 22px;
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+
+.hero-content h1 em {
+  font-style: italic;
+  color: var(--gold-lt);
+}
+
+.hero-divider {
+  width: 60px;
+  height: 3px;
+  background: var(--gold);
+  margin: 0 auto 26px;
+  border-radius: 2px;
+  animation: fadeUp 0.7s 0.15s ease both;
+}
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  animation: fadeUp 0.7s 0.2s ease both;
+}
+
+.hero-meta .pill {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.22);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.88);
+  letter-spacing: 0.03em;
+}
+
+.hero-meta .pill strong {
+  color: var(--gold-lt);
+  font-weight: 600;
+}
+
+/* ── MAIN CONTENT ── */
+.main-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 60px 24px 80px;
+}
+
+.section-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem;
+  color: var(--navy);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.section-sub {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-bottom: 44px;
+}
+
+/* ── CARD GRID ── */
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+.subject-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  animation: fadeUp 0.6s ease both;
+}
+
+.subject-card:nth-child(2) { animation-delay: 0.1s; }
+
+.subject-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 20px 52px rgba(12,45,63,0.2);
+}
+
+.card-top {
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.2rem;
+}
+
+.card-english .card-top { background: linear-gradient(135deg, #1a3c5e, #2d6a9e); }
+.card-math    .card-top { background: linear-gradient(135deg, #1a3e2e, #2d8c5e); }
+
+.card-body {
+  padding: 26px 28px 30px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.card-desc {
+  font-size: 0.9rem;
+  color: var(--muted);
+  flex: 1;
+  margin-bottom: 22px;
+}
+
+.card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--navy);
+  color: var(--white);
+  padding: 11px 22px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: background 0.2s, gap 0.2s;
+  align-self: flex-start;
+}
+
+.card-btn:hover { background: var(--teal); gap: 13px; }
+
+/* ── PÁGINAS INGLÉS / MATEMÁTICA ── */
+.page-hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+  padding: 64px 40px 58px;
+  text-align: center;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 50%, rgba(200,151,58,0.12) 0%, transparent 55%);
+}
+
+.page-hero .badge {
+  display: inline-block;
+  background: rgba(200,151,58,0.2);
+  border: 1px solid var(--border);
+  color: var(--gold-lt);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  padding: 5px 18px;
+  border-radius: 50px;
+  margin-bottom: 18px;
+}
+
+.page-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.9rem);
+  position: relative;
+}
+
+.page-hero p {
+  color: rgba(255,255,255,0.65);
+  font-size: 0.92rem;
+  margin-top: 10px;
+  position: relative;
+}
+
+/* ── CONTENT SECTIONS ── */
+.content-section {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 36px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow);
+  animation: fadeUp 0.5s ease both;
+}
+
+.section-number {
+  display: inline-block;
+  background: var(--navy);
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 4px 13px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+}
+
+.content-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.55rem;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+
+.content-section h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--teal);
+  margin: 20px 0 8px;
+}
+
+.content-section p  { color: #3d5562; font-size: 0.95rem; margin-bottom: 12px; }
+.content-section ul,
+.content-section ol { margin-left: 22px; margin-bottom: 12px; }
+.content-section li { color: #3d5562; font-size: 0.95rem; margin-bottom: 6px; }
+
+/* ── PLACEHOLDER ── */
+.placeholder-box {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 34px 30px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.88rem;
+  background: rgba(200,151,58,0.04);
+  margin-top: 8px;
+}
+
+.placeholder-box .ph-icon { font-size: 2.2rem; margin-bottom: 10px; }
+
+/* ── BACK BUTTON ── */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--teal);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  margin-bottom: 36px;
+  transition: gap 0.2s, color 0.2s;
+}
+.back-link:hover { color: var(--gold); gap: 12px; }
+
+/* ── FOOTER ── */
+.site-footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.45);
+  text-align: center;
+  padding: 26px 24px;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+
+.site-footer span { color: var(--gold); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .site-header { padding: 14px 20px; }
+  .site-header nav a { margin-left: 16px; font-size: 0.78rem; }
+  .hero-content { padding: 50px 16px; }
+  .main-content { padding: 40px 16px 60px; }
+  .content-section { padding: 26px 20px; }
+  .page-hero { padding: 48px 20px 44px; }
+}
